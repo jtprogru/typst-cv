@@ -9,7 +9,7 @@
 )
 
 #set text(
-  font: ("DejaVu Serif"),
+  font: ("PT Serif"),
   size: 10.5pt,
   fill: rgb("#2D2D2D"),
   lang: "ru",
@@ -25,7 +25,7 @@
 #let section(title) = {
   v(8pt)
   text(
-    font: ("DejaVu Sans"),
+    font: ("PT Sans"),
     size: 12pt,
     weight: "bold",
     fill: accent,
@@ -40,7 +40,7 @@
   grid(
     columns: (1fr, auto),
     gutter: 0pt,
-    text(weight: "bold", font: ("DejaVu Sans"), title),
+    text(weight: "bold", font: ("PT Sans"), title),
     text(size: 9pt, fill: medgray, period),
   )
   text(size: 9pt, style: "italic", fill: medgray, company)
@@ -51,7 +51,7 @@
   fill: lightgray,
   inset: (x: 4pt, y: 2pt),
   radius: 2pt,
-  text(font: ("DejaVu Sans Mono"), size: 8pt, fill: rgb("#2D2D2D"), t),
+  text(font: ("PT Mono"), size: 8pt, fill: rgb("#2D2D2D"), t),
 )
 
 #let tags(items) = {
@@ -69,17 +69,17 @@
 
 #align(center)[
   #text(
-    font: ("DejaVu Sans"),
+    font: ("PT Sans"),
     size: 26pt,
     weight: "bold",
     "Михаил Савин",
   )
   #v(3pt)
   #text(
-    font: ("DejaVu Sans"),
+    font: ("PT Sans"),
     size: 13pt,
     fill: accent,
-    "Lead SRE / Infrastructure Tech Lead",
+    "Head of SRE / Head of Reliability",
   )
   #v(5pt)
   #text(size: 9.5pt)[
@@ -102,7 +102,7 @@
 #align(center)[
   #box(width: 97%)[
     #text(
-      font: ("DejaVu Sans"),
+      font: ("PT Sans"),
       size: 10pt,
     )[
       Строю надёжные системы и культуру инженерного совершенства. Более *10 лет* в инфраструктуре и более *5 лет* в SRE: _от bare-metal в HighLoad-окружениях до облачных платформ_.
@@ -123,28 +123,28 @@
   gutter: 8pt,
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("DejaVu Sans"), size: 20pt, weight: "bold", fill: accent, "5 000+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "5 000+")
       #v(2pt)
       #text(size: 8.5pt, "bare-metal серверов\nпод управлением (Mail.ru/VK)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("DejaVu Sans"), size: 20pt, weight: "bold", fill: accent, "75 000+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "75 000+")
       #v(2pt)
       #text(size: 8.5pt, "уникальных пользователей\nв час запуска (АДВ)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("DejaVu Sans"), size: 20pt, weight: "bold", fill: accent, "в 40+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "в 40+")
       #v(2pt)
       #text(size: 8.5pt, "раз ускорил деплой\nмагазина на Bitrix24 (АДВ)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("DejaVu Sans"), size: 20pt, weight: "bold", fill: accent, "240+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "240+")
       #v(2pt)
       #text(size: 8.5pt, "инженеров собрано\nв SRE-комтюнити (АвитоТех)")
     ]
