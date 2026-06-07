@@ -6,6 +6,8 @@
 #set page(
   paper: "a4",
   margin: (top: 15mm, bottom: 15mm, left: 18mm, right: 18mm),
+  numbering: "1 / 1",
+  number-align: center,
 )
 
 #set text(
@@ -87,6 +89,8 @@
     #h(6pt) · #h(6pt)
     #link("https://t.me/jtprogru")[Telegram: \@jtprogru]
     #h(6pt) · #h(6pt)
+    #link("https://github.com/jtprogru")[GitHub: jtprogru]
+    #h(6pt) · #h(6pt)
     #link("https://jtprog.ru")[Блог: jtprog.ru]
     #h(6pt) · #h(6pt)
     Москва, Россия
@@ -106,7 +110,7 @@
       size: 10pt,
     )[
       Строю надёжные системы и культуру инженерного совершенства. Более *10 лет* в инфраструктуре и более *5 лет* в SRE: _от bare-metal в HighLoad-окружениях до облачных платформ_.
-      Запускаю WAFaaS-платформы, строю SRE-команды с нуля, разрабатываю внутренние инструменты на Go и Python, внедряю SLI/SLO, управление инцидентами и практики IaC.
+      Запустил WAFaaS-платформу, строю SRE-команды с нуля, разрабатываю внутренние инструменты на Go и Python, внедряю SLI/SLO, управление инцидентами и практики IaC.
       Член программного комитета *DevOpsConf*; ментор на GetMentor.
     ]
   ]
@@ -137,16 +141,16 @@
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "в 40+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "40×")
       #v(2pt)
-      #text(size: 8.5pt, "раз ускорил деплой\nмагазина на Bitrix24 (АДВ)")
+      #text(size: 8.5pt, "ускорение деплоя\nмагазина на Bitrix24 (АДВ)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
       #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "240+")
       #v(2pt)
-      #text(size: 8.5pt, "инженеров собрано\nв SRE-комтюнити (АвитоТех)")
+      #text(size: 8.5pt, "инженеров собрано\nв SRE-комьюнити (AvitoTech)")
     ]
   ],
 )
@@ -156,15 +160,16 @@
 #section("Опыт работы")
 
 #jobtitle("Руководитель отдела SRE — h3llo.cloud", "Облачный провайдер", "Апр 2026 — сейчас")
-#bullet-item[Отвечаю за надежность и доступность всего облака вместе с командой.]
-#tags(("Go", "Kubernetes", "Proxmox", "VictoriaMetrics"))
+#bullet-item[Строю SRE-функцию с нуля: спроектировал архитектуру observability и план внедрения мониторинга.]
+#bullet-item[Ввёл on-call политику и матрицу ответственности за сервисы; провёл аудит замечаний по ИБ.]
+#bullet-item[Развиваю внутренний *sre-mcp* — MCP-сервер с типовыми операционными сценариями для L1/L2 Support.]
+#tags(("Kubernetes", "KubeVirt", "Linstor", "Kube-OVN", "Go", "Python"))
 #v(4pt)
 
-#jobtitle("Lead Analyst SRE — Avito", "Крупнейший классифайд России", "Май 2025 — Апр 2026")
-#bullet-item[Запустил SRE-сообщество внутри компании: практики, культура, стандарты надёжности.]
-#bullet-item[Провел ряд исследований технологических в индустрии по теме Цифровых Иммунных Систем (DIS).]
-#bullet-item[Работал с широким стеком технологий продуктового масштаба.]
-#tags(("Go", "Plato", "DevRel", "VictoriaMetrics", "Community"))
+#jobtitle("Lead Analyst SRE — AvitoTech", "Крупнейший классифайд России", "Май 2025 — Апр 2026")
+#bullet-item[Запустил SRE-сообщество внутри компании: практики, культура, стандарты надёжности (*240+ инженеров*).]
+#bullet-item[Провёл серию технологических исследований по теме Цифровых Иммунных Систем (DIS).]
+#tags(("Go", "Plato", "VictoriaMetrics", "DevRel", "Community"))
 #v(4pt)
 
 #jobtitle("Tech Lead SRE (AppSec) — Positive Technologies", "Кибербезопасность, enterprise", "Янв 2023 — Апр 2025")
@@ -174,8 +179,6 @@
 #bullet-item[Выстроил процессы кросс-командной коммуникации между Security, Dev и Ops.]
 #tags(("Terraform", "Kubernetes", "Yandex Cloud", "Go", "Python", "Prometheus"))
 #v(4pt)
-
-#pagebreak()
 
 #jobtitle("SRE — Яндекс.Банк", "Финтех, экосистема Яндекс", "Мар 2022 — Ноя 2022")
 #bullet-item[Управлял инфраструктурой нового банка: от staging до production Kubernetes-кластеров.]
@@ -202,8 +205,8 @@
 #v(4pt)
 
 #jobtitle(
-  "Младший системный администратор / Руководительно эксплуатации / DevOps консультант",
-  "Интеграторы + аутсорс + Нефтегазовый сектор",
+  "Системный администратор → DevOps-инженер / консультант",
+  "Интеграторы, аутсорс, нефтегазовый сектор",
   "2014 — 2019",
 )
 #bullet-item[Проектировал и переносил инфраструктуры в Yandex Cloud; формировал IaC-кодовую базу.]
@@ -225,17 +228,21 @@
   text(weight: "bold", size: 9.5pt, "Cloud"),
   text("Yandex Cloud, DigitalOcean"),
   text(weight: "bold", size: 9.5pt, "Оркестрация"),
-  text("Kubernetes, Docker, LXC"),
+  text("Kubernetes, KubeVirt, Docker, LXC"),
   text(weight: "bold", size: 9.5pt, "IaC / Config Mgmt"),
   text("Terraform, Ansible"),
+  text(weight: "bold", size: 9.5pt, "Виртуализация / Хранилище / Сеть"),
+  text("Proxmox, VMware, Linstor, DRBD, Kube-OVN"),
   text(weight: "bold", size: 9.5pt, "Observability"),
-  text("Prometheus, VictoriaMetrics, Grafana, Zabbix"),
+  text("Prometheus, VictoriaMetrics, Grafana, Zabbix, OpenTelemetry, Loki"),
+  text(weight: "bold", size: 9.5pt, "Данные"),
+  text("PostgreSQL, Redis"),
   text(weight: "bold", size: 9.5pt, "Программирование"),
-  text("Go (основной), Python, Bash, JS"),
-  text(weight: "bold", size: 9.5pt, "CI/CD / VCS"),
-  text("GitLab CI, GitHub Actions, GitHub, GitLab, Bitbucket"),
-  text(weight: "bold", size: 9.5pt, "Виртуализация"),
-  text("Proxmox, VMware"),
+  text("Go (основной), Python, Bash"),
+  text(weight: "bold", size: 9.5pt, "CI/CD"),
+  text("GitLab CI, GitHub Actions"),
+  text(weight: "bold", size: 9.5pt, "VCS-хостинги"),
+  text("GitHub, GitLab, Bitbucket"),
   text(weight: "bold", size: 9.5pt, "ОС"),
   text("Ubuntu, Debian, CentOS, RHEL"),
   text(weight: "bold", size: 9.5pt, "Практики"),
@@ -300,7 +307,7 @@
   text(weight: "bold", size: 9.5pt, "Telegram"),
   [#link("https://t.me/jtprogru")[Мишка на сервере] — hard & soft скиллы, SRE практики],
   text(weight: "bold", size: 9.5pt, "Open Source"),
-  [#link("https://github.com/jtprogru")[github.com/jtprogru] — Go/Python утилиты: gch, zbx2jira, go-monkill и др.],
+  [#link("https://github.com/jtprogru")[github.com/jtprogru] — Go/Python утилиты: *gch* (git-helper), *zbx2jira* (Zabbix↔Jira bridge), *go-monkill* и др.],
 )
 
 

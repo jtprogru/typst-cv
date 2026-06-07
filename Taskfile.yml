@@ -1,14 +1,12 @@
 version: '3'
-
 vars:
   SRC: cv.typ
   OUT: cv.pdf
-
 tasks:
   default:
     cmds:
-      - task: build
-
+      - task --list
+    silent: true
   build:
     desc: Compile cv.typ to PDF
     sources:
@@ -17,12 +15,10 @@ tasks:
       - '{{.OUT}}'
     cmds:
       - typst compile {{.SRC}} {{.OUT}}
-
   watch:
     desc: Watch cv.typ and rebuild on changes
     cmds:
       - typst watch {{.SRC}} {{.OUT}}
-
   clean:
     desc: Remove build artifacts
     cmds:
