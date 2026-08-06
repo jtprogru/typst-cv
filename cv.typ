@@ -13,25 +13,39 @@
 #set text(
   font: ("PT Serif"),
   size: 10.5pt,
-  fill: rgb("#2D2D2D"),
+  fill: rgb("#4c4f69"),
   lang: "ru",
 )
 
-#let accent = rgb("#1A56DB")
-#let medgray = rgb("#555555")
-#let lightgray = rgb("#F4F4F4")
-#let rulecol = rgb("#CCCCCC")
+// Палитра — catppuccin Latte, акцент Sapphire (см. hugo-mishka/BRANDING.md §2)
+#let accent = rgb("#0b7285")        // --accent-700: акцент-текст, AA на белом
+#let accent-bright = rgb("#209fb5") // Latte Sapphire: крупные цифры, декор
+#let medgray = rgb("#5c5f77")       // --fg-muted (subtext1)
+#let lightgray = rgb("#e6e9ef")     // --bg-elev (mantle)
+#let rulecol = rgb("#ccd0da")       // --border (surface0)
+
+#show link: it => underline(
+  stroke: 0.5pt + accent-bright,
+  offset: 2pt,
+  text(fill: accent, it),
+)
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
 #let section(title) = {
   v(8pt)
-  text(
-    font: ("PT Sans"),
-    size: 12pt,
-    weight: "bold",
-    fill: accent,
-    title,
+  grid(
+    columns: (auto, auto),
+    gutter: 6pt,
+    align: horizon,
+    box(fill: accent-bright, width: 3pt, height: 11pt, radius: 1.5pt),
+    text(
+      font: ("PT Sans"),
+      size: 12pt,
+      weight: "bold",
+      fill: accent,
+      title,
+    ),
   )
   v(2pt)
   line(length: 100%, stroke: 0.5pt + rulecol)
@@ -53,7 +67,7 @@
   fill: lightgray,
   inset: (x: 4pt, y: 2pt),
   radius: 2pt,
-  text(font: ("PT Mono"), size: 8pt, fill: rgb("#2D2D2D"), t),
+  text(font: ("PT Mono"), size: 8pt, fill: rgb("#4c4f69"), t),
 )
 
 #let tags(items) = {
@@ -111,7 +125,7 @@
     )[
       Строю надёжные системы и культуру инженерного совершенства. Более *10 лет* в инфраструктуре и более *5 лет* в SRE: _от bare-metal в HighLoad-окружениях до облачных платформ_.
       Запустил WAFaaS-платформу, строю SRE-команды с нуля, разрабатываю внутренние инструменты на Go и Python, внедряю SLI/SLO, управление инцидентами и практики IaC.
-      Член программного комитета *DevOpsConf*; ментор на GetMentor.
+      Член программного комитета #link("https://devopsconf.io")[*DevOpsConf*]\; ментор на #link("https://getmentor.dev")[GetMentor].
     ]
   ]
 ]
@@ -127,28 +141,28 @@
   gutter: 8pt,
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "5 000+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "5 000+")
       #v(2pt)
       #text(size: 8.5pt, "bare-metal серверов\nпод управлением (Mail.ru/VK)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "~250")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "~250")
       #v(2pt)
       #text(size: 8.5pt, "клиентов на WAFaaS-платформе\n(Positive Technologies)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "99.9%")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "99.9%")
       #v(2pt)
       #text(size: 8.5pt, "SLA WAFaaS в production\n(Positive Technologies)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "240+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "240+")
       #v(2pt)
       #text(size: 8.5pt, "инженеров собрано\nв SRE-комьюнити (AvitoTech)")
     ]
@@ -159,20 +173,20 @@
 
 #section("Опыт работы")
 
-#jobtitle("Руководитель отдела SRE — h3llo.cloud", "Облачный провайдер", "Апр 2026 — сейчас")
+#jobtitle([Руководитель отдела SRE — #link("https://h3llo.cloud")[h3llo.cloud]], "Облачный провайдер", "Апр 2026 — сейчас")
 #bullet-item[Строю SRE-функцию с нуля: спроектировал архитектуру observability и план внедрения мониторинга.]
 #bullet-item[Ввёл on-call политику и матрицу ответственности за сервисы; провёл аудит замечаний по ИБ.]
 #bullet-item[Развиваю внутренний *sre-mcp* — MCP-сервер с типовыми операционными сценариями для L1/L2 Support.]
 #tags(("Kubernetes", "KubeVirt", "Linstor", "Kube-OVN", "Go", "Python"))
 #v(4pt)
 
-#jobtitle("Lead Analyst SRE — AvitoTech", "Крупнейший классифайд России", "Май 2025 — Апр 2026")
+#jobtitle([Lead Analyst SRE — #link("https://avito.tech/")[AvitoTech]], "Крупнейший классифайд России", "Май 2025 — Апр 2026")
 #bullet-item[Запустил SRE-сообщество внутри компании: практики, культура, стандарты надёжности (*240+ инженеров*).]
 #bullet-item[Провёл серию технологических исследований по теме Цифровых Иммунных Систем (DIS).]
 #tags(("Go", "Plato", "VictoriaMetrics", "DevRel", "Community"))
 #v(4pt)
 
-#jobtitle("Tech Lead SRE (AppSec) — Positive Technologies", "Кибербезопасность, enterprise", "Янв 2023 — Апр 2025")
+#jobtitle([Tech Lead SRE (AppSec) — #link("https://ptsecurity.com/")[Positive Technologies]], "Кибербезопасность, enterprise", "Янв 2023 — Апр 2025")
 #bullet-item[Запустил *WAFaaS* на платформе Yandex.Cloud с нуля за *5,5 месяцев* — от выхода в компанию до первых коммерческих клиентов; довёл платформу до *\~250 клиентов* с SLA *не ниже 99.9%*.]
 #bullet-item[Собрал и возглавил SRE-команду, владеющую облачной платформой AppSec.]
 #bullet-item[Внедрил *управление инцидентами и проактивный мониторинг*.]
@@ -180,13 +194,13 @@
 #tags(("Terraform", "Kubernetes", "Yandex Cloud", "Go", "Python", "Prometheus"))
 #v(4pt)
 
-#jobtitle("SRE — Яндекс.Банк", "Финтех, экосистема Яндекс", "Мар 2022 — Ноя 2022")
+#jobtitle([SRE — #link("https://yabank.yandex.ru")[Яндекс.Банк]], "Финтех, экосистема Яндекс", "Мар 2022 — Ноя 2022")
 #bullet-item[Управлял инфраструктурой нового банка: от staging до production Kubernetes-кластеров.]
 #bullet-item[Писал микросервисы на Go и Python, решающие задачи инфраструктуры и информационной безопасности.]
 #tags(("Ansible", "Terraform", "Yandex Cloud", "Python", "Go", "Kubernetes"))
 #v(4pt)
 
-#jobtitle("SRE — VK (Mail.ru Group)", "Поиск, HighLoad", "Мар 2021 — Фев 2022")
+#jobtitle([SRE — #link("https://vk.company/")[VK (Mail.ru Group)]], "Поиск, HighLoad", "Мар 2021 — Фев 2022")
 #bullet-item[Поддержка высоконагруженных сервисов: зона ответственности *5 000+ bare-metal серверов*.]
 #bullet-item[Устранил *>10 000 HIGH-ошибок* в кодовой базе SaltStack-репозитория.]
 #bullet-item[Добавил автоматические проверки в CI для предотвращения регрессий инфраструктурного кода.]
@@ -194,7 +208,7 @@
 #v(4pt)
 
 #jobtitle(
-  "Ведущий системный администратор / Руководитель отдела эксплуатации — АДВ",
+  [Ведущий системный администратор / Руководитель отдела эксплуатации — #link("https://adv.ru")[АДВ]],
   "Digital-холдинг, e-commerce",
   "Окт 2019 — Фев 2021",
 )
@@ -226,17 +240,17 @@
   columns: (auto, 1fr),
   gutter: (6pt, 4pt),
   text(weight: "bold", size: 9.5pt, "Cloud"),
-  text("Yandex Cloud, DigitalOcean"),
+  text("Yandex Cloud, DigitalOcean, h3llo.cloud"),
   text(weight: "bold", size: 9.5pt, "Оркестрация"),
   text("Kubernetes, KubeVirt, Docker, LXC"),
   text(weight: "bold", size: 9.5pt, "IaC / Config Mgmt"),
-  text("Terraform, Ansible"),
+  text("Terraform, Ansible, SaltStack"),
   text(weight: "bold", size: 9.5pt, "Виртуализация / Хранилище / Сеть"),
   text("Proxmox, VMware, Linstor, DRBD, Kube-OVN"),
   text(weight: "bold", size: 9.5pt, "Observability"),
-  text("Prometheus, VictoriaMetrics, Grafana, Zabbix, OpenTelemetry, Loki"),
+  text("Prometheus, VictoriaMetrics, Grafana, Zabbix, OTel, Loki, Tempo"),
   text(weight: "bold", size: 9.5pt, "Данные"),
-  text("PostgreSQL, Redis"),
+  text("PostgreSQL, Redis, Clickhouse"),
   text(weight: "bold", size: 9.5pt, "Программирование"),
   text("Go (основной), Python, Bash"),
   text(weight: "bold", size: 9.5pt, "CI/CD"),
@@ -296,18 +310,18 @@
 #grid(
   columns: (auto, 1fr),
   gutter: (6pt, 4pt),
-  text(weight: "bold", size: 9.5pt, "DevOpsConf"),
-  text("Член программного комитета"),
+  text(weight: "bold", size: 9.5pt, "Индустрия"),
+  [Член программного комитета #link("https://devopsconf.io")[DevOpsConf]],
   // text(weight: "bold", size: 9.5pt, "Преподавание"),
   // text("РТУ МИРЭА — курсы по инфраструктуре и DevOps"),
   text(weight: "bold", size: 9.5pt, "Менторство"),
-  text("GetMentor — помогаю инженерам расти в SRE/DevOps"),
+  [#link("https://getmentor.dev")[GetMentor] — помогаю инженерам расти в SRE/DevOps],
   text(weight: "bold", size: 9.5pt, "Блог"),
   [#link("https://jtprog.ru")[jtprog.ru] — технические заметки, инструкции, deep-dive статьи],
   text(weight: "bold", size: 9.5pt, "Telegram"),
   [#link("https://t.me/jtprogru")[Мишка на сервере] — hard & soft скиллы, SRE практики],
   text(weight: "bold", size: 9.5pt, "Open Source"),
-  [#link("https://github.com/jtprogru")[github.com/jtprogru] — Go/Python утилиты: *gch* (git-helper), *zbx2jira* (Zabbix↔Jira bridge), *go-monkill* и др.],
+  [#link("https://github.com/jtprogru")[github.com/jtprogru] — #link("https://github.com/jtprogru/srekit")[*srekit*] (Go-генератор SRE-артефактов: постмортемы, runbook'и, RFC), #link("https://github.com/jtprogru/The-Way-of-SRE")[*The-Way-of-SRE*] (подборка материалов по развитию в SRE), #link("https://github.com/jtprogru/pack-ui.nvim")[*pack-ui.nvim*] (UI для менеджера плагинов Neovim), #link("https://github.com/jtprogru/obsidian-vault-full-statistics-plugin")[*obsidian-vault-full-statistics-plugin*] (статистика хранилища Obsidian) и др.],
 )
 
 
