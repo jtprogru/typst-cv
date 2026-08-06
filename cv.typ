@@ -134,16 +134,16 @@
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "75 000+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "~250")
       #v(2pt)
-      #text(size: 8.5pt, "уникальных пользователей\nв час запуска (АДВ)")
+      #text(size: 8.5pt, "клиентов на WAFaaS-платформе\n(Positive Technologies)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "40×")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent, "99.9%")
       #v(2pt)
-      #text(size: 8.5pt, "ускорение деплоя\nмагазина на Bitrix24 (АДВ)")
+      #text(size: 8.5pt, "SLA WAFaaS в production\n(Positive Technologies)")
     ]
   ],
   box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
@@ -173,7 +173,7 @@
 #v(4pt)
 
 #jobtitle("Tech Lead SRE (AppSec) — Positive Technologies", "Кибербезопасность, enterprise", "Янв 2023 — Апр 2025")
-#bullet-item[Запустил *WAFaaS* на платформе Yandex.Cloud с нуля: проектирование инфраструктуры, деплой, production-эксплуатация.]
+#bullet-item[Запустил *WAFaaS* на платформе Yandex.Cloud с нуля за *5,5 месяцев* — от выхода в компанию до первых коммерческих клиентов; довёл платформу до *\~250 клиентов* с SLA *не ниже 99.9%*.]
 #bullet-item[Собрал и возглавил SRE-команду, владеющую облачной платформой AppSec.]
 #bullet-item[Внедрил *управление инцидентами и проактивный мониторинг*.]
 #bullet-item[Выстроил процессы кросс-командной коммуникации между Security, Dev и Ops.]
