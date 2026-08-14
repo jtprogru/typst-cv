@@ -10,22 +10,31 @@
   number-align: center,
 )
 
+// ── Палитра ───────────────────────────────────────────────────────────────────
+// mishka-ds 0.2, catppuccin Latte, единственный акцент — Sapphire.
+// Значения зеркалят mishka-ds/tokens/tokens.json → color.light. Источник правды
+// там; здесь их не подбирать на глаз и не заводить второй акцентный цвет.
+//
+// #209fb5 (--accent-400) намеренно не используется для текста: на плашке метрик
+// он даёт 2.58:1 и не проходит даже AA large. Крупный текст и декор — accent-600
+// (3.34:1 на плашке, 4.06:1 на белом).
+
+#let fg = rgb("#4c4f69")        // --fg         Latte text
+#let fg-muted = rgb("#5c5f77")  // --fg-muted   subtext1
+#let accent = rgb("#0b7285")    // --accent-700 акцент-текст, AA на белом
+#let accent-600 = rgb("#1c8a9d")// --accent-600 крупный текст и декор, 3:1 AA large
+#let bg-elev = rgb("#e6e9ef")   // --bg-elev    mantle, подложка плашек и тегов
+#let border = rgb("#ccd0da")    // --border     surface0
+
 #set text(
   font: ("PT Serif"),
   size: 10.5pt,
-  fill: rgb("#4c4f69"),
+  fill: fg,
   lang: "ru",
 )
 
-// Палитра — catppuccin Latte, акцент Sapphire (см. hugo-mishka/BRANDING.md §2)
-#let accent = rgb("#0b7285")        // --accent-700: акцент-текст, AA на белом
-#let accent-bright = rgb("#209fb5") // Latte Sapphire: крупные цифры, декор
-#let medgray = rgb("#5c5f77")       // --fg-muted (subtext1)
-#let lightgray = rgb("#e6e9ef")     // --bg-elev (mantle)
-#let rulecol = rgb("#ccd0da")       // --border (surface0)
-
 #show link: it => underline(
-  stroke: 0.5pt + accent-bright,
+  stroke: 0.5pt + accent-600,
   offset: 2pt,
   text(fill: accent, it),
 )
@@ -38,7 +47,7 @@
     columns: (auto, auto),
     gutter: 6pt,
     align: horizon,
-    box(fill: accent-bright, width: 3pt, height: 11pt, radius: 1.5pt),
+    box(fill: accent-600, width: 3pt, height: 11pt, radius: 1.5pt),
     text(
       font: ("PT Sans"),
       size: 12pt,
@@ -48,7 +57,7 @@
     ),
   )
   v(2pt)
-  line(length: 100%, stroke: 0.5pt + rulecol)
+  line(length: 100%, stroke: 0.5pt + border)
   v(4pt)
 }
 
@@ -57,22 +66,22 @@
     columns: (1fr, auto),
     gutter: 0pt,
     text(weight: "bold", font: ("PT Sans"), title),
-    text(size: 9pt, fill: medgray, period),
+    text(size: 9pt, fill: fg-muted, period),
   )
-  text(size: 9pt, style: "italic", fill: medgray, company)
+  text(size: 9pt, style: "italic", fill: fg-muted, company)
   v(2pt)
 }
 
 #let tag(t) = box(
-  fill: lightgray,
+  fill: bg-elev,
   inset: (x: 4pt, y: 2pt),
   radius: 2pt,
-  text(font: ("PT Mono"), size: 8pt, fill: rgb("#4c4f69"), t),
+  text(font: ("PT Mono"), size: 8pt, fill: fg, t),
 )
 
 #let tags(items) = {
   v(2pt)
-  text(size: 8.5pt, fill: medgray, style: "italic", "Стек: ")
+  text(size: 8.5pt, fill: fg-muted, style: "italic", "Стек: ")
   for t in items { tag(t); h(3pt) }
 }
 
@@ -112,7 +121,7 @@
 ]
 
 #v(5pt)
-#line(length: 100%, stroke: 0.5pt + rulecol)
+#line(length: 100%, stroke: 0.5pt + border)
 #v(6pt)
 
 // ── SUMMARY ───────────────────────────────────────────────────────────────────
@@ -139,30 +148,30 @@
 #grid(
   columns: (1fr, 1fr, 1fr, 1fr),
   gutter: 8pt,
-  box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
+  box(fill: bg-elev, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "5 000+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-600, "5 000+")
       #v(2pt)
       #text(size: 8.5pt, "bare-metal серверов\nпод управлением (Mail.ru/VK)")
     ]
   ],
-  box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
+  box(fill: bg-elev, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "~250")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-600, "~250")
       #v(2pt)
       #text(size: 8.5pt, "клиентов на WAFaaS-платформе\n(Positive Technologies)")
     ]
   ],
-  box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
+  box(fill: bg-elev, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "99.9%")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-600, "99.9%")
       #v(2pt)
       #text(size: 8.5pt, "SLA WAFaaS в production\n(Positive Technologies)")
     ]
   ],
-  box(fill: lightgray, inset: 10pt, radius: 4pt, width: 100%)[
+  box(fill: bg-elev, inset: 10pt, radius: 4pt, width: 100%)[
     #align(center)[
-      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-bright, "240+")
+      #text(font: ("PT Sans"), size: 20pt, weight: "bold", fill: accent-600, "240+")
       #v(2pt)
       #text(size: 8.5pt, "инженеров собрано\nв SRE-комьюнити (AvitoTech)")
     ]
@@ -274,15 +283,15 @@
   gutter: 8pt,
   [
     *МТИ* — Разработка, сопровождение и обеспечение безопасности информационных систем \
-    #text(size: 9pt, fill: medgray, "Не окончено, 2025-2029")
+    #text(size: 9pt, fill: fg-muted, "Не окончено, 2025-2029")
   ],
   [
     *Колледж МТИ* — Специалист по информационным системам \
-    #text(size: 9pt, fill: medgray, "Диплом с отличием, 2022–2025")
+    #text(size: 9pt, fill: fg-muted, "Диплом с отличием, 2022–2025")
   ],
   [
     *СГТУ им. Гагарина* — Инженер-программист \
-    #text(size: 9pt, fill: medgray, "Не окончено, 2007–2012")
+    #text(size: 9pt, fill: fg-muted, "Не окончено, 2007–2012")
   ],
 )
 
