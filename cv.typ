@@ -330,7 +330,7 @@
   text(weight: "bold", size: 9.5pt, "Telegram"),
   [#link("https://t.me/jtprogru")[Мишка на сервере] — hard & soft скиллы, SRE практики],
   text(weight: "bold", size: 9.5pt, "Open Source"),
-  [#link("https://github.com/jtprogru")[github.com/jtprogru] — #link("https://github.com/jtprogru/srekit")[*srekit*] (Go-генератор SRE-артефактов: постмортемы, runbook'и, RFC), #link("https://github.com/jtprogru/The-Way-of-SRE")[*The-Way-of-SRE*] (подборка материалов по развитию в SRE), #link("https://github.com/jtprogru/pack-ui.nvim")[*pack-ui.nvim*] (UI для менеджера плагинов Neovim), #link("https://github.com/jtprogru/obsidian-vault-full-statistics-plugin")[*obsidian-vault-full-statistics-plugin*] (статистика хранилища Obsidian) и др.],
+  [#link("https://github.com/jtprogru")[github.com/jtprogru] — #link("https://github.com/jtprogru/srekit")[*srekit*] (Go-генератор SRE-артефактов: постмортемы, runbook'и, RFC), #link("https://sre.jtprog.ru/")[*The-Way-of-SRE*] (подборка материалов по развитию в SRE), #link("https://github.com/jtprogru/pack-ui.nvim")[*pack-ui.nvim*] (UI для менеджера плагинов Neovim), #link("https://github.com/jtprogru/obsidian-vault-full-statistics-plugin")[*obsidian-vault-full-statistics-plugin*] (статистика хранилища Obsidian) и др.],
 )
 
 
